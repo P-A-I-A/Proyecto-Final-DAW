@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Tienda en Línea — Fix Mante | Productos de Cuidado Automotriz{% endblock %}
+{% block nav_tienda %}activo{% endblock %}
+
+{% block contenido %}
+<!-- Hero -->
+<div class="hero hero-tienda">
+  <div class="hero-contenedor">
+    <h1>Nuestra<br /><span>Tienda</span></h1>
+    <p>Productos profesionales de cuidado automotriz. Las mismas marcas que usamos en el taller, ahora disponibles para ti con entrega local.</p>
+  </div>
+</div>
+
+<!-- Productos -->
+<div class="seccion seccion-clara">
+  <h2 class="seccion-titulo">Catálogo de Productos</h2>
+  <div class="seccion-linea"></div>
+
+  <p style="color:#555; max-width:700px; margin-bottom:24px;">
+    Selecciona los productos que necesites y agrégalos al carrito. Cuando termines, revisa tu pedido haciendo clic en el botón <strong>"Carrito"</strong> de la barra superior.
+  </p>
+
+  {% if productos %}
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto;">
+      {% for producto in productos %}
+        <div style="background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.06); display: flex; flex-direction: column; border: 1px solid #eef2f5;">
+          <div style="height: 220px; overflow: hidden; background: #f8fafc; display: flex; align-items: center; justify-content: center;">
+            <img src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}" style="max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.3s;" />
+          </div>
+          <div style="padding: 18px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 style="font-family: 'Oswald', sans-serif; font-size: 18px; color: #0d2b45; margin-bottom: 8px;">{{ producto.nombre }}</h3>
+              <p style="font-size: 13px; color: #64748b; margin-bottom: 14px; line-height: 1.4;">{{ producto.descripcion }}</p>
+            </div>
+            <div>
+              <div style="font-size: 22px; font-weight: 700; color: #0d2b45; font-family: 'Oswald', sans-serif; margin-bottom: 12px;">
+                ${{ producto.precio }}
+              </div>
+
+              <!-- Fallback sin JS -->
+              <form id="form-agregar-{{ producto.id }}" method="POST" action="{% url 'agregar_al_carrito' producto.id %}" style="display:none;">
+                {% csrf_token %}
+                <input type="hidden" name="cantidad" value="1" />
+              </form>
+
+              <button type="button" class="boton-agregar" onclick="agregarAlCarrito({{ producto.id }}, '{{ producto.nombre|escapejs }}')" style="width:100%; text-align:center; cursor:pointer;">
+                Agregar al Carrito
+              </button>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div style="text-align:center; padding: 50px 20px; background:#fff; border-radius:8px; max-width:600px; margin:0 auto; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+      <h3 style="font-family:'Oswald',sans-serif; color:#0d2b45; margin-bottom:10px;">Catálogo en Actualización</h3>
+      <p style="color:#64748b; margin-bottom:20px;">Estamos agregando nuevos productos al inventario. Si buscas algún producto en específico, consúltanos por WhatsApp.</p>
+      <a href="https://wa.me/{{ TALLER_WHATSAPP }}" target="_blank" rel="noopener" class="boton">Consultar por WhatsApp</a>
+    </div>
+  {% endif %}
+</div>
+
+<!-- CTA -->
+<div class="cta-final">
+  <h2>¿Buscas un producto que no ves aquí?</h2>
+  <p>Trabajamos con las mejores marcas de pintura automotriz, lijas, transparentes y pistolas de aplicación.</p>
+  <a href="{% url 'contacto' %}" class="boton">Preguntar al Taller</a>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Finalizar Pedido — Fix Mante{% endblock %}
+{% block nav_tienda %}activo{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-carrito-pagina">
+  <div style="text-align: center; margin-bottom: 30px;">
+    <h1 style="font-family: 'Oswald', sans-serif; text-transform: uppercase; color: #0d2b45; font-size: 32px; margin-bottom: 8px;">Finalizar tu Pedido</h1>
+    <p style="color: #64748b; font-size: 15px;">Ingresa tus datos para coordinar la entrega o recolección en nuestro taller.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; align-items: start;">
+    <!-- Formulario -->
+    <div style="background: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-top: 4px solid #0d2b45;">
+      <h3 style="font-family: 'Oswald', sans-serif; color: #0d2b45; text-transform: uppercase; margin-bottom: 20px;">Datos de Contacto y Entrega</h3>
+
+      <form method="POST" action="{% url 'checkout' %}" onsubmit="const btn = this.querySelector('button[type=submit]'); btn.disabled=true; btn.innerText='Procesando pedido...';">
+        {% csrf_token %}
+
+        {% if form.errors %}
+          <div class="mensaje mensaje-error">
+            Por favor corrige los campos indicados a continuación.
+          </div>
+        {% endif %}
+
+        <div style="margin-bottom: 16px;">
+          <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#0d2b45;">Nombre Completo *</label>
+          <input type="text" name="nombre" class="campo-form" value="{{ form.nombre.value|default:'' }}" placeholder="Tu nombre y apellidos" required />
+          {% if form.nombre.errors %}<div style="color:#dc3545; font-size:12px;">{{ form.nombre.errors.0 }}</div>{% endif %}
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#0d2b45;">Teléfono / WhatsApp *</label>
+          <input type="text" name="telefono" class="campo-form" value="{{ form.telefono.value|default:'' }}" placeholder="Ej. 831 195 0612" required />
+          {% if form.telefono.errors %}<div style="color:#dc3545; font-size:12px;">{{ form.telefono.errors.0 }}</div>{% endif %}
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#0d2b45;">Correo Electrónico (para recibir tu comprobante de compra) *</label>
+          <input type="email" name="email" class="campo-form" value="{{ form.email.value|default:'' }}" placeholder="tu-correo@ejemplo.com" required />
+          {% if form.email.errors %}<div style="color:#dc3545; font-size:12px;">{{ form.email.errors.0 }}</div>{% endif %}
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#0d2b45;">Dirección de Entrega (opcional)</label>
+          <input type="text" name="direccion" class="campo-form" value="{{ form.direccion.value|default:'' }}" placeholder="Calle, colonia y número (o si prefieres recoger en taller)" />
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#0d2b45;">Notas adicionales (opcional)</label>
+          <textarea name="notas" class="campo-form" rows="3" placeholder="Horario preferido, especificaciones o dudas sobre tu pedido...">{{ form.notas.value|default:'' }}</textarea>
+        </div>
+
+        <button type="submit" class="boton" style="width: 100%; padding: 14px; font-size: 16px; cursor: pointer;">
+          Confirmar y Realizar Pedido
+        </button>
+      </form>
+    </div>
+
+    <!-- Resumen -->
+    <div class="resumen-total-box">
+      <h3 style="font-family: 'Oswald', sans-serif; color: #0d2b45; text-transform: uppercase; margin-bottom: 16px;">Resumen del Pedido</h3>
+
+      <div style="border-bottom: 1px solid #eef2f5; padding-bottom: 14px; margin-bottom: 14px;">
+        {% for item in carrito %}
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px; font-size: 14px;">
+            <span>{{ item.cantidad }} × {{ item.producto.nombre }}</span>
+            <span style="font-weight:600; color:#0d2b45;">${{ item.subtotal }}</span>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="resumen-fila">
+        <span style="color:#64748b;">Subtotal:</span>
+        <b>${{ carrito.get_total }}</b>
+      </div>
+      <div class="resumen-fila">
+        <span style="color:#64748b;">Entrega / Recolección:</span>
+        <b style="color:#27ae60;">A convenir</b>
+      </div>
+      <div class="resumen-fila resumen-total-destacado">
+        <span>Total a Pagar:</span>
+        <span>${{ carrito.get_total }}</span>
+      </div>
+
+      <div style="margin-top: 20px; font-size: 13px; color: #64748b; line-height: 1.5; background: #f8fafc; padding: 12px; border-radius: 4px;">
+        💡 Al confirmar tu pedido, te generaremos un comprobante y un botón para contactarnos al instante por WhatsApp y coordinar la entrega.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

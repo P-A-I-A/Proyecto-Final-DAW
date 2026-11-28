@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Inicio — Fix Mante | Hojalatería y Pintura{% endblock %}
+{% block nav_inicio %}activo{% endblock %}
+
+{% block contenido %}
+<!-- Hero -->
+<div class="hero hero-inicio">
+  <div class="hero-contenedor">
+    <h1>Fix Mante<br /><span>Hojalatería y Pintura</span></h1>
+    <p>{{ config.mensaje_bienvenida|default:"El único taller en Ciudad Mante con horno de pintura profesional. Tecnología y experiencia para restaurar tu vehículo como nuevo." }}</p>
+    <br />
+    <a href="{% url 'contacto' %}" class="boton">Pedir Cotización</a>
+    &nbsp;
+    <a href="{% url 'galeria' %}" class="boton boton-blanco">Ver Galería</a>
+  </div>
+</div>
+
+<!-- Servicios destacados -->
+<div class="seccion seccion-clara">
+  <div style="text-align:center;">
+    <h2 class="seccion-titulo" style="display:inline-block;">Nuestros Servicios</h2>
+    <div class="seccion-linea" style="margin: 8px auto 32px;"></div>
+  </div>
+
+  <table class="servicios-inicio">
+    <tr>
+      {% if servicios %}
+        {% for servicio in servicios %}
+          <td>
+            <span class="serv-icono-grande">{{ servicio.icono|default:"🔧" }}</span>
+            <h3>{{ servicio.titulo }}</h3>
+            <p>{{ servicio.descripcion }}</p>
+          </td>
+        {% endfor %}
+      {% else %}
+        <td>
+          <span class="serv-icono-grande">&#128295;</span>
+          <h3>Hojalatería</h3>
+          <p>Reparación y reemplazo de láminas, puertas, cofres y todo tipo de paneles de carrocería.</p>
+        </td>
+        <td>
+          <span class="serv-icono-grande">&#127912;</span>
+          <h3>Pintura con Horno</h3>
+          <p>Acabados profesionales con cabina de pintura y horno. Igualación exacta de colores.</p>
+        </td>
+        <td>
+          <span class="serv-icono-grande">&#9881;</span>
+          <h3>Enderezado</h3>
+          <p>Banco de enderezado profesional para corregir daños estructurales con precisión.</p>
+        </td>
+      {% endif %}
+    </tr>
+  </table>
+
+  <div style="text-align:center; margin-top:24px;">
+    <a href="{% url 'servicios' %}" class="boton">Ver Todos los Servicios</a>
+  </div>
+</div>
+
+<!-- Beneficios -->
+<div class="seccion seccion-oscura">
+  <div style="text-align:center;">
+    <h2 class="seccion-titulo" style="display:inline-block;">Por Qué Elegirnos</h2>
+    <div class="seccion-linea" style="margin: 8px auto 32px;"></div>
+  </div>
+
+  <table style="width:100%; max-width:1000px; margin:0 auto; border-collapse:separate; border-spacing:14px;">
+    <tr>
+      <td style="background:rgba(255,255,255,0.06); border-left:4px solid #f5c800; padding:20px; vertical-align:top;">
+        <h4 style="font-family:'Oswald',sans-serif; color:#f5c800; text-transform:uppercase; margin-bottom:6px;">&#128737; Garantía Escrita</h4>
+        <p style="color:#aabbc8; font-size:14px;">Todos nuestros trabajos tienen garantía. Si no estás satisfecho, lo corregimos sin costo.</p>
+      </td>
+      <td style="background:rgba(255,255,255,0.06); border-left:4px solid #f5c800; padding:20px; vertical-align:top;">
+        <h4 style="font-family:'Oswald',sans-serif; color:#f5c800; text-transform:uppercase; margin-bottom:6px;">&#9889; Único con Horno</h4>
+        <p style="color:#aabbc8; font-size:14px;">La cabina con horno nos permite acabados perfectos que ningún otro taller en Mante puede ofrecer.</p>
+      </td>
+    </tr>
+    <tr>
+      <td style="background:rgba(255,255,255,0.06); border-left:4px solid #f5c800; padding:20px; vertical-align:top;">
+        <h4 style="font-family:'Oswald',sans-serif; color:#f5c800; text-transform:uppercase; margin-bottom:6px;">&#128203; Aseguradoras</h4>
+        <p style="color:#aabbc8; font-size:14px;">Trabajamos con las principales aseguradoras del país y te asesoramos en todo el proceso.</p>
+      </td>
+      <td style="background:rgba(255,255,255,0.06); border-left:4px solid #f5c800; padding:20px; vertical-align:top;">
+        <h4 style="font-family:'Oswald',sans-serif; color:#f5c800; text-transform:uppercase; margin-bottom:6px;">&#127919; Tecnología</h4>
+        <p style="color:#aabbc8; font-size:14px;">Banco de enderezado, mordazas Moclamp, escáner TPMS y más para atender tu vehículo correctamente.</p>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<!-- Galería preview -->
+{% if imagenes %}
+<div class="seccion seccion-clara">
+  <div style="text-align:center;">
+    <h2 class="seccion-titulo" style="display:inline-block;">Galería de Trabajos</h2>
+    <div class="seccion-linea" style="margin: 8px auto 32px;"></div>
+  </div>
+
+  <table class="galeria-tabla" style="margin-bottom:20px;">
+    <tr>
+      {% for img in imagenes|slice:":4" %}
+        <td class="imagen-galeria">
+          <img src="{{ img.get_url }}" alt="{{ img.titulo|default:'Fix Mante' }}" onclick="abrirLightbox(this.src)" style="cursor:pointer;" />
+          <p>{{ img.titulo|default:"Trabajo Fix Mante" }}</p>
+        </td>
+      {% endfor %}
+    </tr>
+  </table>
+
+  <div style="text-align:center;">
+    <a href="{% url 'galeria' %}" class="boton">Ver Galería Completa</a>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="cerrarLightbox()">
+  <button id="lightbox-cerrar" onclick="cerrarLightbox()">&times;</button>
+  <img id="lightbox-img" src="" alt="Imagen ampliada" />
+</div>
+{% endif %}
+
+<!-- CTA Tienda -->
+<div class="cta-final">
+  <h2>También tenemos Tienda en Línea</h2>
+  <p>Ceras, pulidores, accesorios y todo lo necesario para el cuidado profesional de tu auto.</p>
+  <a href="{% url 'tienda' %}" class="boton">Visitar la Tienda</a>
+</div>
+{% endblock %}

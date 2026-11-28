@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Carrito de Compras — Fix Mante{% endblock %}
+{% block nav_tienda %}activo{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-carrito-pagina">
+  <div style="text-align: center; margin-bottom: 30px;">
+    <h1 style="font-family: 'Oswald', sans-serif; text-transform: uppercase; color: #0d2b45; font-size: 32px; margin-bottom: 8px;">Tu Carrito de Compras</h1>
+    <p style="color: #64748b; font-size: 15px;">Revisa los productos seleccionados antes de proceder a la confirmación de tu pedido.</p>
+  </div>
+
+  {% if carrito.esta_vacio %}
+    <div style="text-align:center; padding: 60px 20px; background:#fff; border-radius:8px; box-shadow:0 4px 15px rgba(0,0,0,0.06); max-width:550px; margin:0 auto;">
+      <div style="font-size: 52px; color: #94a3b8; margin-bottom: 15px;">🛒</div>
+      <h3 style="font-family:'Oswald',sans-serif; color:#0d2b45; margin-bottom:10px;">Tu carrito está vacío</h3>
+      <p style="color:#64748b; margin-bottom:25px;">Aún no has agregado ningún producto del catálogo.</p>
+      <a href="{% url 'tienda' %}" class="boton">Ir a la Tienda</a>
+    </div>
+  {% else %}
+    <table class="tabla-carrito">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in carrito %}
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <img src="{{ item.producto.imagen_url }}" alt="{{ item.producto.nombre }}" class="carrito-prod-thumb" />
+                <div>
+                  <h4 style="font-family: 'Oswald', sans-serif; font-size: 16px; color: #0d2b45; margin-bottom: 4px;">{{ item.producto.nombre }}</h4>
+                  <small style="color: #64748b;">Stock disponible: {{ item.producto.stock }}</small>
+                </div>
+              </div>
+            </td>
+            <td style="font-weight: 600; color: #0d2b45;">
+              ${{ item.precio_unitario }}
+            </td>
+            <td>
+              <div class="carrito-acciones-form">
+                <!-- Disminuir -->
+                <form method="POST" action="{% url 'actualizar_cantidad' item.producto.id %}" style="display:inline;">
+                  {% csrf_token %}
+                  <input type="hidden" name="cantidad" value="{{ item.cantidad|add:'-1' }}" />
+                  <button type="submit" class="btn-qty-chico" title="Restar 1">-</button>
+                </form>
+
+                <span style="font-weight: 700; min-width: 24px; text-align: center; display: inline-block;">{{ item.cantidad }}</span>
+
+                <!-- Aumentar -->
+                <form method="POST" action="{% url 'actualizar_cantidad' item.producto.id %}" style="display:inline;">
+                  {% csrf_token %}
+                  <input type="hidden" name="cantidad" value="{{ item.cantidad|add:'1' }}" />
+                  <button type="submit" class="btn-qty-chico" title="Sumar 1" {% if item.cantidad >= item.producto.stock %}disabled style="opacity:0.5;cursor:not-allowed;"{% endif %}>+</button>
+                </form>
+              </div>
+            </td>
+            <td style="font-weight: 700; color: #0d2b45; font-size: 17px; font-family: 'Oswald', sans-serif;">
+              ${{ item.subtotal }}
+            </td>
+            <td>
+              <form method="POST" action="{% url 'eliminar_del_carrito' item.producto.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-eliminar-rojo" onclick="return confirm('¿Quitar {{ item.producto.nombre|escapejs }} del carrito?')">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px;">
+      <div>
+        <form method="POST" action="{% url 'vaciar_carrito' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="boton boton-blanco" onclick="return confirm('¿Estás seguro de vaciar todo el carrito?')" style="border: 1px solid #cbd5e1; color:#64748b;">
+            Vaciar Carrito
+          </button>
+        </form>
+        &nbsp;
+        <a href="{% url 'tienda' %}" class="boton boton-blanco" style="border: 1px solid #0d2b45; color:#0d2b45;">
+          Seguir Comprando
+        </a>
+      </div>
+
+      <div class="resumen-total-box" style="width: 100%; max-width: 380px;">
+        <h3 style="font-family: 'Oswald', sans-serif; color: #0d2b45; text-transform: uppercase; margin-bottom: 16px;">Resumen del Pedido</h3>
+        <div class="resumen-fila">
+          <span style="color:#64748b;">Artículos totales:</span>
+          <b>{{ carrito|length }}</b>
+        </div>
+        <div class="resumen-fila resumen-total-destacado">
+          <span>Total a Pagar:</span>
+          <span>${{ carrito.get_total }}</span>
+        </div>
+        <div style="margin-top: 20px;">
+          <a href="{% url 'checkout' %}" class="boton" style="display:block; text-align:center; padding: 14px 20px; font-size: 16px;">
+            Finalizar Compra &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

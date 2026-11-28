@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Iniciar Sesión — Fix Mante{% endblock %}
+
+{% block contenido %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2>Iniciar Sesión</h2>
+    <p class="auth-subtitulo">Ingresa con tu cuenta de Fix Mante</p>
+
+    <form method="POST" action="{% url 'login' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}">
+      {% csrf_token %}
+
+      <div style="margin-bottom: 16px;">
+        <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#0d2b45;">Usuario</label>
+        <input type="text" name="username" class="campo-form" placeholder="Tu nombre de usuario" required autofocus />
+      </div>
+
+      <div style="margin-bottom: 22px;">
+        <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#0d2b45;">Contraseña</label>
+        <input type="password" name="password" class="campo-form" placeholder="Tu contraseña" required />
+      </div>
+
+      <button type="submit" class="boton" style="width: 100%; padding: 12px; font-size: 15px; cursor: pointer;">
+        Entrar a mi Cuenta
+      </button>
+    </form>
+
+    <div class="auth-links">
+      ¿No tienes una cuenta aún? <a href="{% url 'registro' %}">Crear cuenta</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

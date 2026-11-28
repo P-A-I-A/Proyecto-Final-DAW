@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}¡Pedido Confirmado! — Fix Mante{% endblock %}
+{% block nav_tienda %}activo{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-carrito-pagina">
+  <div style="max-width: 650px; margin: 40px auto; background: #ffffff; padding: 40px; border-radius: 8px; box-shadow: 0 6px 25px rgba(0,0,0,0.08); text-align: center; border-top: 5px solid #27ae60;">
+    <div style="width: 70px; height: 70px; background: #d4edda; color: #27ae60; font-size: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+      &#10004;
+    </div>
+
+    <h1 style="font-family: 'Oswald', sans-serif; color: #0d2b45; text-transform: uppercase; font-size: 28px; margin-bottom: 8px;">
+      ¡Pedido #{{ pedido.pk }} Confirmado!
+    </h1>
+    <p style="color: #64748b; font-size: 15px; margin-bottom: 25px;">
+      Gracias por tu compra, <strong>{{ pedido.nombre_cliente }}</strong>. Hemos registrado tu pedido con éxito en el sistema.
+    </p>
+
+    <!-- Detalle del pedido -->
+    <div style="background: #f8fafc; border-radius: 6px; padding: 20px; text-align: left; margin-bottom: 25px; border: 1px solid #e2e8f0;">
+      <h4 style="font-family: 'Oswald', sans-serif; color: #0d2b45; text-transform: uppercase; margin-bottom: 12px; font-size: 16px;">
+        Artículos del Pedido
+      </h4>
+      <ul style="list-style: none; padding: 0; margin: 0 0 15px 0;">
+        {% for item in pedido.items.all %}
+          <li style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #edf2f7; font-size: 14px;">
+            <span>{{ item.cantidad }} × {{ item.producto.nombre }}</span>
+            <span style="font-weight: 600; color: #0d2b45;">${{ item.subtotal }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; color: #0d2b45; font-family: 'Oswald', sans-serif; border-top: 2px solid #cbd5e1; padding-top: 10px;">
+        <span>Total:</span>
+        <span>${{ pedido.total }}</span>
+      </div>
+    </div>
+
+    <!-- Botón WhatsApp -->
+    <p style="font-size: 14px; color: #334155; margin-bottom: 15px; font-weight: 600;">
+      👉 Para acelerar la preparación y coordinar la entrega o retiro, avísanos con un toque por WhatsApp:
+    </p>
+    <a href="{{ url_whatsapp }}" target="_blank" rel="noopener" class="boton" style="display: inline-block; background: #25d366; color: #ffffff; padding: 14px 28px; font-size: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(37,211,102,0.3);">
+      Notificar Pedido por WhatsApp
+    </a>
+
+    <div style="margin-top: 20px;">
+      <a href="{% url 'tienda' %}" style="color: #64748b; font-size: 14px; text-decoration: underline;">
+        Volver a la Tienda
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

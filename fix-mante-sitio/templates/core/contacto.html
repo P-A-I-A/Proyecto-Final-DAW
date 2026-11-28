@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Contacto — Fix Mante | Hojalatería y Pintura{% endblock %}
+{% block nav_contacto %}activo{% endblock %}
+
+{% block contenido %}
+<!-- Hero -->
+<div class="hero hero-contacto">
+  <div class="hero-contenedor">
+    <h1>Ponte en<br /><span>Contacto</span></h1>
+    <p>Solicita tu cotización sin compromiso. Respondemos rápido y te asesoramos durante todo el proceso de reparación.</p>
+  </div>
+</div>
+
+<!-- Contacto -->
+<div class="seccion seccion-clara">
+  <h2 class="seccion-titulo">Visítanos o Escríbenos</h2>
+  <div class="seccion-linea"></div>
+
+  <table class="contacto-tabla">
+    <tr>
+      <!-- Información -->
+      <td>
+        <h3>Información del Taller</h3>
+
+        <div class="info-item">
+          <b>&#128205; Dirección</b>
+          <p>{{ config.direccion|default:TALLER_DIRECCION }}</p>
+        </div>
+
+        <div class="info-item">
+          <b>&#128222; Teléfono</b>
+          <p>{{ config.telefono|default:TALLER_TELEFONO }}</p>
+        </div>
+
+        <div class="info-item">
+          <b>&#128172; WhatsApp</b>
+          <p>
+            <a href="https://wa.me/{{ TALLER_WHATSAPP }}" target="_blank" rel="noopener" style="color:#0d2b45; font-weight:600;">
+              +{{ TALLER_WHATSAPP }} — Respuesta en minutos
+            </a>
+          </p>
+        </div>
+
+        <div class="info-item">
+          <b>&#9200; Horario</b>
+          <p>{{ config.horario|default:"Lunes a Viernes: 8:00 AM – 7:00 PM<br />Sábado: 9:00 AM – 3:00 PM<br />Domingo: cerrado"|safe }}</p>
+        </div>
+
+        <div class="info-item">
+          <b>&#128231; Correo Electrónico</b>
+          <p><a href="mailto:{{ config.email|default:TALLER_EMAIL }}">{{ config.email|default:TALLER_EMAIL }}</a></p>
+        </div>
+      </td>
+
+      <!-- Formulario -->
+      <td>
+        <h3>Envíanos un Mensaje</h3>
+
+        <form class="formulario" method="POST" action="{% url 'contacto' %}">
+          {% csrf_token %}
+
+          {% if form.errors %}
+            <div class="mensaje mensaje-error" style="margin-bottom:15px;">
+              Por favor revisa los campos señalados a continuación.
+            </div>
+          {% endif %}
+
+          <table class="fila-doble">
+            <tr>
+              <td>
+                <input type="text" id="campo-nombre" name="nombre" class="campo-form" placeholder="Tu nombre" value="{{ form.nombre.value|default:'' }}" required />
+                {% if form.nombre.errors %}<div style="color:#dc3545; font-size:12px;">{{ form.nombre.errors.0 }}</div>{% endif %}
+              </td>
+              <td>
+                <input type="tel" id="campo-telefono" name="telefono" class="campo-form" placeholder="Teléfono" value="{{ form.telefono.value|default:'' }}" />
+                {% if form.telefono.errors %}<div style="color:#dc3545; font-size:12px;">{{ form.telefono.errors.0 }}</div>{% endif %}
+              </td>
+            </tr>
+          </table>
+
+          <input type="email" id="campo-email" name="email" class="campo-form" placeholder="Correo electrónico" value="{{ form.email.value|default:'' }}" required />
+          {% if form.email.errors %}<div style="color:#dc3545; font-size:12px;">{{ form.email.errors.0 }}</div>{% endif %}
+
+          <input type="text" id="campo-vehiculo" name="vehiculo" class="campo-form" placeholder="Marca y modelo del vehículo (opcional)" value="{{ form.vehiculo.value|default:'' }}" />
+
+          <textarea id="campo-mensaje" name="mensaje" class="campo-form" rows="5" placeholder="Cuéntanos qué servicio necesitas o describe el daño..." required>{{ form.mensaje.value|default:'' }}</textarea>
+          {% if form.mensaje.errors %}<div style="color:#dc3545; font-size:12px;">{{ form.mensaje.errors.0 }}</div>{% endif %}
+
+          <input type="submit" id="boton-enviar" value="Enviar Mensaje" class="boton" style="width:100%; cursor:pointer;" />
+        </form>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Mapa -->
+  <h3 style="font-family:'Oswald',sans-serif; color:#0d2b45; text-transform:uppercase; margin-top:40px; margin-bottom:14px;">Cómo Llegar</h3>
+  <iframe class="mapa"
+    src="https://www.google.com/maps?q=Ciudad+Mante,+Tamaulipas&output=embed"
+    frameborder="0"
+    allowfullscreen></iframe>
+</div>
+
+<!-- WhatsApp CTA -->
+<div class="cta-final">
+  <h2>También por WhatsApp</h2>
+  <p>La forma más rápida de cotizar tu reparación. Mándanos foto del daño y te respondemos al instante.</p>
+  <a href="https://wa.me/{{ TALLER_WHATSAPP }}?text=Hola%2C%20quiero%20cotizar%20un%20servicio" target="_blank" rel="noopener" class="boton">Abrir WhatsApp</a>
+</div>
+{% endblock %}

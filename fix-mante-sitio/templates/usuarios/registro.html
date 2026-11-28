@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Crear Cuenta — Fix Mante{% endblock %}
+
+{% block contenido %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2>Crear Cuenta</h2>
+    <p class="auth-subtitulo">Regístrate para comprar más rápido en nuestra tienda</p>
+
+    <form method="POST" action="{% url 'registro' %}">
+      {% csrf_token %}
+
+      {% if form.errors %}
+        <div class="mensaje mensaje-error" style="margin-bottom:15px; font-size:13px;">
+          Por favor revisa los datos ingresados:
+          <ul style="margin:5px 0 0 18px; padding:0;">
+            {% for field in form %}
+              {% for error in field.errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <div style="margin-bottom: 14px;">
+        <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#0d2b45;">Nombre de Usuario *</label>
+        {{ form.username }}
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#0d2b45;">Correo Electrónico *</label>
+        {{ form.email }}
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#0d2b45;">Contraseña *</label>
+        {{ form.password1 }}
+      </div>
+
+      <div style="margin-bottom: 22px;">
+        <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#0d2b45;">Confirmar Contraseña *</label>
+        {{ form.password2 }}
+      </div>
+
+      <button type="submit" class="boton" style="width: 100%; padding: 12px; font-size: 15px; cursor: pointer;">
+        Registrarme
+      </button>
+    </form>
+
+    <div class="auth-links">
+      ¿Ya tienes cuenta? <a href="{% url 'login' %}">Iniciar sesión</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

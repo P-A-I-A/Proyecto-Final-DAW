@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Servicios — Fix Mante | Hojalatería y Pintura{% endblock %}
+{% block nav_servicios %}activo{% endblock %}
+
+{% block contenido %}
+<!-- Hero -->
+<div class="hero hero-servicios">
+  <div class="hero-contenedor">
+    <h1>Nuestros<br /><span>Servicios</span></h1>
+    <p>Conoce todo lo que podemos hacer por tu vehículo. Calidad y experiencia respaldada por años de trabajo artesanal y tecnología avanzada.</p>
+  </div>
+</div>
+
+<!-- Servicios -->
+<div class="seccion seccion-clara">
+  <h2 class="seccion-titulo">Catálogo de Servicios</h2>
+  <div class="seccion-linea"></div>
+
+  <table class="servicios-tabla">
+    {% if servicios %}
+      {% for servicio in servicios %}
+        <tr>
+          <td class="col-icono">{{ servicio.icono|default:"🔧" }}</td>
+          <td class="col-info">
+            <h3>{{ servicio.titulo }}</h3>
+            <p>{{ servicio.descripcion }}</p>
+          </td>
+          <td class="col-precio">
+            {% if servicio.precio_desde %}
+              <span class="precio-desde">Precio</span>
+              <span class="precio-monto">{{ servicio.precio_desde }}</span>
+            {% else %}
+              <span class="precio-desde">Cotización</span>
+              <span class="precio-monto">A medida</span>
+            {% endif %}
+            <a href="{% url 'contacto' %}" class="boton">Cotizar</a>
+          </td>
+        </tr>
+      {% endfor %}
+    {% else %}
+      <tr>
+        <td class="col-icono">&#128295;</td>
+        <td class="col-info">
+          <h3>Hojalatería General</h3>
+          <p>Reparación y reemplazo de láminas, puertas, cofres, cajuelas y cualquier panel de carrocería. Trabajo artesanal con soldadura especializada y formado de paneles a medida.</p>
+        </td>
+        <td class="col-precio">
+          <span class="precio-desde">Desde</span>
+          <span class="precio-monto">$1,500</span>
+          <a href="{% url 'contacto' %}" class="boton">Cotizar</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-icono">&#127912;</td>
+        <td class="col-info">
+          <h3>Pintura con Horno</h3>
+          <p>Aplicación profesional de pintura automotriz en cabina con horno. Igualación exacta de colores con sistemas computarizados de mezcla. Acabado de calidad agencia.</p>
+        </td>
+        <td class="col-precio">
+          <span class="precio-desde">Desde</span>
+          <span class="precio-monto">$8,000</span>
+          <a href="{% url 'contacto' %}" class="boton">Cotizar</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-icono">&#9881;</td>
+        <td class="col-info">
+          <h3>Enderezado de Carrocería</h3>
+          <p>Corrección de daños estructurales con banco de enderezado profesional y mordazas Moclamp. Devolvemos la geometría original del vehículo con precisión milimétrica.</p>
+        </td>
+        <td class="col-precio">
+          <span class="precio-desde">Desde</span>
+          <span class="precio-monto">$3,500</span>
+          <a href="{% url 'contacto' %}" class="boton">Cotizar</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-icono">&#128663;</td>
+        <td class="col-info">
+          <h3>Reparación de Golpes Menores</h3>
+          <p>Eliminación de abolladuras y ralladuras pequeñas con técnica Glue Puller, sin necesidad de pintar. Preserva el acabado original de fábrica.</p>
+        </td>
+        <td class="col-precio">
+          <span class="precio-desde">Desde</span>
+          <span class="precio-monto">$800</span>
+          <a href="{% url 'contacto' %}" class="boton">Cotizar</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-icono">&#128269;</td>
+        <td class="col-info">
+          <h3>Diagnóstico Electrónico TPMS</h3>
+          <p>Escáner especializado para sistemas de presión de neumáticos y otros sensores electrónicos del vehículo. Diagnóstico preciso para reparaciones correctas.</p>
+        </td>
+        <td class="col-precio">
+          <span class="precio-desde">Desde</span>
+          <span class="precio-monto">$450</span>
+          <a href="{% url 'contacto' %}" class="boton">Cotizar</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="col-icono">&#10024;</td>
+        <td class="col-info">
+          <h3>Pulido y Detailing</h3>
+          <p>Pulido a máquina, tratamientos para devolver el brillo a la pintura, aplicación de ceras protectoras y restauración de plásticos exteriores.</p>
+        </td>
+        <td class="col-precio">
+          <span class="precio-desde">Desde</span>
+          <span class="precio-monto">$1,200</span>
+          <a href="{% url 'contacto' %}" class="boton">Cotizar</a>
+        </td>
+      </tr>
+    {% endif %}
+  </table>
+</div>
+
+<!-- Horno -->
+<div class="seccion seccion-oscura">
+  <div style="text-align:center;">
+    <h2 class="seccion-titulo" style="display:inline-block;">Por Qué Nuestro Horno Marca la Diferencia</h2>
+    <div class="seccion-linea" style="margin: 8px auto 32px;"></div>
+  </div>
+
+  <table style="width:100%; max-width:1000px; margin:0 auto; border-collapse:separate; border-spacing:14px;">
+    <tr>
+      <td style="background:rgba(255,255,255,0.06); border-left:4px solid #f5c800; padding:20px; vertical-align:top;">
+        <h4 style="font-family:'Oswald',sans-serif; color:#f5c800; text-transform:uppercase; margin-bottom:6px;">Ambiente Libre de Polvo</h4>
+        <p style="color:#aabbc8; font-size:14px;">La cabina presurizada con filtros de alta eficiencia impide que partículas de polvo se adhieran a la pintura fresca.</p>
+      </td>
+      <td style="background:rgba(255,255,255,0.06); border-left:4px solid #f5c800; padding:20px; vertical-align:top;">
+        <h4 style="font-family:'Oswald',sans-serif; color:#f5c800; text-transform:uppercase; margin-bottom:6px;">Curado Térmico Controlado</h4>
+        <p style="color:#aabbc8; font-size:14px;">El horneado a temperatura exacta sella las moléculas de pintura y transparente, logrando dureza y brillo incomparables.</p>
+      </td>
+    </tr>
+    <tr>
+      <td style="background:rgba(255,255,255,0.06); border-left:4px solid #f5c800; padding:20px; vertical-align:top;">
+        <h4 style="font-family:'Oswald',sans-serif; color:#f5c800; text-transform:uppercase; margin-bottom:6px;">Durabilidad de Años</h4>
+        <p style="color:#aabbc8; font-size:14px;">Un vehículo horneado resiste el sol, la lluvia y los lavados mucho mejor que uno pintado al aire libre.</p>
+      </td>
+      <td style="background:rgba(255,255,255,0.06); border-left:4px solid #f5c800; padding:20px; vertical-align:top;">
+        <h4 style="font-family:'Oswald',sans-serif; color:#f5c800; text-transform:uppercase; margin-bottom:6px;">Tiempos Rápidos</h4>
+        <p style="color:#aabbc8; font-size:14px;">El horneado reduce el tiempo de secado de días a horas. Te entregamos tu auto mucho más rápido.</p>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<!-- CTA -->
+<div class="cta-final">
+  <h2>¿Necesitas una Cotización para tu Auto?</h2>
+  <p>Llámanos, escríbenos por WhatsApp o déjanos un mensaje. Te damos presupuesto claro y detallado sin sorpresas.</p>
+  <a href="{% url 'contacto' %}" class="boton">Solicitar Cotización</a>
+</div>
+{% endblock %}

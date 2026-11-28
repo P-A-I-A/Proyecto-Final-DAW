@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Galería de Trabajos — Fix Mante | Hojalatería y Pintura{% endblock %}
+{% block nav_galeria %}activo{% endblock %}
+
+{% block contenido %}
+<!-- Hero -->
+<div class="hero hero-galeria">
+  <div class="hero-contenedor">
+    <h1>Nuestra<br /><span>Galería</span></h1>
+    <p>Conoce nuestras instalaciones, nuestro equipo de trabajo y los resultados de los vehículos que han pasado por nuestro taller.</p>
+  </div>
+</div>
+
+<!-- Galería -->
+<div class="seccion seccion-clara">
+  <h2 class="seccion-titulo">Instalaciones y Trabajos</h2>
+  <div class="seccion-linea"></div>
+
+  <!-- Filtros -->
+  <div class="filtros-galeria">
+    <button class="boton-filtro activo" onclick="filtrarGaleria('todo', this)">Todos</button>
+    <button class="boton-filtro" onclick="filtrarGaleria('cabina', this)">Cabina con Horno</button>
+    <button class="boton-filtro" onclick="filtrarGaleria('recepcion', this)">Instalaciones</button>
+    <button class="boton-filtro" onclick="filtrarGaleria('equipo', this)">Equipo</button>
+  </div>
+
+  <table class="galeria-tabla">
+    {% if imagenes %}
+      <tr>
+        {% for img in imagenes %}
+          <td class="imagen-galeria" data-categoria="{{ img.categoria|default:'cabina' }}">
+            <img src="{{ img.get_url }}" alt="{{ img.titulo|default:'Fix Mante' }}" onclick="abrirLightbox(this.src)" />
+            <p>{{ img.titulo|default:"Trabajo Fix Mante" }}</p>
+          </td>
+          {% if forloop.counter|divisibleby:4 and not forloop.last %}
+            </tr><tr>
+          {% endif %}
+        {% endfor %}
+      </tr>
+    {% else %}
+      <tr>
+        <td class="imagen-galeria" data-categoria="cabina">
+          <img src="https://fixmante.com.mx/wp-content/uploads/2019/12/DSC09272.jpg" alt="Cabina de pintura" onclick="abrirLightbox(this.src)" />
+          <p>Cabina de Pintura</p>
+        </td>
+        <td class="imagen-galeria" data-categoria="cabina">
+          <img src="https://fixmante.com.mx/wp-content/uploads/2019/12/DSC09273.jpg" alt="Horno de pintura" onclick="abrirLightbox(this.src)" />
+          <p>Horno de Pintura</p>
+        </td>
+        <td class="imagen-galeria" data-categoria="cabina">
+          <img src="https://fixmante.com.mx/wp-content/uploads/2019/12/DSC09275.jpg" alt="Cabinas de pintura" onclick="abrirLightbox(this.src)" />
+          <p>Cabina de Pintura</p>
+        </td>
+        <td class="imagen-galeria" data-categoria="cabina">
+          <img src="https://fixmante.com.mx/wp-content/uploads/2019/12/DSC09277.jpg" alt="Cabina con horno" onclick="abrirLightbox(this.src)" />
+          <p>Cabina con Horno</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="imagen-galeria" data-categoria="cabina">
+          <img src="https://fixmante.com.mx/wp-content/uploads/2019/12/DSC09279.jpg" alt="Cabina horno" onclick="abrirLightbox(this.src)" />
+          <p>Cabina con Horno</p>
+        </td>
+        <td class="imagen-galeria" data-categoria="cabina">
+          <img src="https://fixmante.com.mx/wp-content/uploads/2019/12/DSC09282.jpg" alt="Cabina preparacion" onclick="abrirLightbox(this.src)" />
+          <p>Preparación</p>
+        </td>
+        <td class="imagen-galeria" data-categoria="equipo">
+          <img src="https://fixmante.com.mx/wp-content/uploads/2019/12/DSC09289.jpg" alt="Equipo especializado" onclick="abrirLightbox(this.src)" />
+          <p>Equipo</p>
+        </td>
+        <td class="imagen-galeria" data-categoria="recepcion">
+          <img src="https://fixmante.com.mx/wp-content/uploads/2019/12/DSC09291.jpg" alt="Instalaciones" onclick="abrirLightbox(this.src)" />
+          <p>Instalaciones</p>
+        </td>
+      </tr>
+    {% endif %}
+  </table>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="cerrarLightbox()">
+  <button id="lightbox-cerrar" onclick="cerrarLightbox()">&times;</button>
+  <img id="lightbox-img" src="" alt="Imagen ampliada" />
+</div>
+
+<!-- CTA -->
+<div class="cta-final">
+  <h2>¿Te interesa nuestro trabajo?</h2>
+  <p>Visita el taller o pide una cotización. Estamos en Ciudad Mante, Tamaulipas.</p>
+  <a href="{% url 'contacto' %}" class="boton">Contáctanos</a>
+</div>
+{% endblock %}
